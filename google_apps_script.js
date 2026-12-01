@@ -90,6 +90,9 @@ function doPost(e) {
 
   // ---- ADD a new row ----
   if (body.action === 'add') {
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['id','date','paidBy','category','amount','note','sharedWith','addedBy','serverTime']);
+    }
     sheet.appendRow([
       String(body.id       || Date.now()),
       String(body.date     || ''),
